@@ -1,0 +1,89 @@
+{
+  "name": "folio",
+  "productName": "Folio",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Folio — local-first PDF workspace with reading, editing, OCR, and conversion. No cloud, no accounts.",
+  "main": "dist/main/index.cjs",
+  "author": "Folio",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "package": "npm run build && electron-builder --dir",
+    "package:win": "npm run build && node scripts/prepare-win-native.mjs && electron-builder --win nsis --x64",
+    "package:win:dir": "npm run build && node scripts/prepare-win-native.mjs && electron-builder --win dir --x64",
+    "package-smoke": "node scripts/package-smoke.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.0.2",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/osd": "^1.0.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tesseract.js": "^7.0.0",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "optionalDependencies": {
+    "@napi-rs/canvas-win32-x64-msvc": "1.0.2"
+  },
+  "build": {
+    "appId": "app.folio.desktop",
+    "productName": "Folio",
+    "npmRebuild": false,
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns",
+      "target": "dir"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "artifactName": "Folio-${version}-${arch}-Setup.${ext}",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Folio"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": "AppImage"
+    }
+  }
+}

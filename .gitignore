@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release/
+.toolchain/
+.smoke/
+.smoke-packaged/
+*.log
+tests/fixtures/*.pdf
+.DS_Store
+
+# nested clone
+/Folio/
