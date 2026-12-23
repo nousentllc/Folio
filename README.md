@@ -1,5 +1,33 @@
 # Folio
 
+## Research guide
+
+Reviewed 23 December 2026 · [Source revision e31a26839](https://github.com/nousentllc/Folio/tree/e31a26839e2165792bcaa0ea8f2a7835979694b8)
+
+### Manuscript and publication
+
+[Folio](docs/ROADMAP.md) is a desktop PDF application. Its release milestones describe software capabilities.
+
+### Findings and implications
+
+The editor separates reversible annotations from rasterized redaction. That distinction matters when a saved document must no longer expose underlying text.
+
+### Verification and Lean coverage
+
+The [test scripts](package.json) cover application behavior and exported files. The checks use software tests without a Lean specification.
+
+### Negative results and counterexamples
+
+A visible overlay can leave the original content recoverable. Verify the saved result separately from its appearance in the editor.
+
+### Open questions
+
+Which documents still lose form behavior, searchable text or layout during conversion? The [technical debt list](TECH_DEBT.md) tracks known limitations.
+
+### Versions and reproduction
+
+Use the [lockfile](package-lock.json) with a clean installation. Run the documented unit and smoke tests on expendable copies, then inspect the exported files.
+
 Local-first desktop PDF workspace — reader, page manager, annotator, OCR, converter, AcroForm filler, page-decoration tool, and verified rasterized redaction. No cloud, no
 accounts, no telemetry. Phase 4 is underway in a staged plan toward a full Acrobat replacement
 (see `docs/ROADMAP.md`).
